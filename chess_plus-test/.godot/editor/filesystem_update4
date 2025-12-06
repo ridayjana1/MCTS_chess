@@ -1,0 +1,5 @@
+res://scenes/MainMenu.tscn
+res://scripts/ai_player.gd
+res://scenes/Board.tscn
+res://scripts/game_environment.gd
+res://scripts/tile.gd

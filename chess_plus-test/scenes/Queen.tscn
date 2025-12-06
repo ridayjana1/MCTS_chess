@@ -1,0 +1,74 @@
+[gd_scene load_steps=9 format=3 uid="uid://bpx8asa0jn4b1"]
+
+[ext_resource type="Script" uid="uid://dl4gxliogfkgr" path="res://scripts/queen.gd" id="1_dpvll"]
+[ext_resource type="ArrayMesh" uid="uid://caj6438kxk887" path="res://assets/queen_mesh.obj" id="2_dpvll"]
+[ext_resource type="Script" uid="uid://d7h5wqb0lxnm" path="res://scripts/piece_object.gd" id="2_uof4u"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dpvll"]
+resource_local_to_scene = true
+resource_name = "piece_color"
+roughness_texture_channel = 4
+clearcoat_enabled = true
+clearcoat_roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q4exq"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cf0mv"]
+resource_local_to_scene = true
+resource_name = "piece_color"
+roughness_texture_channel = 4
+emission = Color(0.2, 0.2, 0.2, 1)
+clearcoat_enabled = true
+clearcoat_roughness = 0.25
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c5jg2"]
+margin = 0.0
+size = Vector3(2, 4.5, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6r3y7"]
+resource_local_to_scene = true
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.1
+
+[node name="Queen" type="Node3D" groups=["Piece", "Queen"]]
+script = ExtResource("1_dpvll")
+
+[node name="Piece" type="AnimatableBody3D" parent="." groups=["Piece", "Queen"]]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+script = ExtResource("2_uof4u")
+piece_material = SubResource("StandardMaterial3D_dpvll")
+outline_material = SubResource("StandardMaterial3D_q4exq")
+mouseover_material = SubResource("StandardMaterial3D_cf0mv")
+
+[node name="Collision" type="CollisionShape3D" parent="Piece"]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0.003, 0.677, 0.004)
+shape = SubResource("BoxShape3D_c5jg2")
+
+[node name="Piece_Mesh" type="MeshInstance3D" parent="Piece"]
+transform = Transform3D(-1.31134e-08, 0, -0.3, 0, 0.3, 0, 0.3, 0, -1.31134e-08, 0, 0, 0)
+mesh = ExtResource("2_dpvll")
+skeleton = NodePath("../../..")
+
+[node name="Outline" type="MeshInstance3D" parent="Piece"]
+transform = Transform3D(-1.31134e-08, 0, -0.3, 0, 0.3, 0, 0.3, 0, -1.31134e-08, 0, 0, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_6r3y7")
+extra_cull_margin = 36.03
+mesh = ExtResource("2_dpvll")
+skeleton = NodePath("../..")
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+[connection signal="input_event" from="Piece" to="." method="_on_input_event"]
+[connection signal="mouse_entered" from="Piece" to="Piece" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Piece" to="Piece" method="_on_mouse_exited"]
+[connection signal="ready" from="Piece" to="Piece" method="_on_ready"]

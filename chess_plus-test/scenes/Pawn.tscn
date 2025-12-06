@@ -1,0 +1,65 @@
+[gd_scene load_steps=8 format=3 uid="uid://c54qlxs7mr3qm"]
+
+[ext_resource type="Script" uid="uid://d7h5wqb0lxnm" path="res://scripts/piece_object.gd" id="1_247x2"]
+[ext_resource type="Script" uid="uid://dvppjkfmxeqhp" path="res://scripts/pawn.gd" id="2_7j1fu"]
+[ext_resource type="ArrayMesh" uid="uid://bhpxj4ybm00m3" path="res://assets/pawn_mesh.obj" id="2_247x2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7j1fu"]
+resource_local_to_scene = true
+resource_name = "piece_color"
+roughness_texture_channel = 4
+clearcoat_enabled = true
+clearcoat_roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q4exq"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cf0mv"]
+resource_local_to_scene = true
+resource_name = "piece_color"
+roughness_texture_channel = 4
+emission = Color(0.2, 0.2, 0.2, 1)
+clearcoat_enabled = true
+clearcoat_roughness = 0.25
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ny8vt"]
+margin = 0.0
+size = Vector3(2, 4.5, 2)
+
+[node name="Pawn" type="Node3D" groups=["Pawn", "Piece"]]
+script = ExtResource("2_7j1fu")
+
+[node name="Piece" type="AnimatableBody3D" parent="."]
+script = ExtResource("1_247x2")
+piece_material = SubResource("StandardMaterial3D_7j1fu")
+outline_material = SubResource("StandardMaterial3D_q4exq")
+mouseover_material = SubResource("StandardMaterial3D_cf0mv")
+
+[node name="Collision" type="CollisionShape3D" parent="Piece"]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0.676774, 0)
+shape = SubResource("BoxShape3D_ny8vt")
+
+[node name="Piece_Mesh" type="MeshInstance3D" parent="Piece"]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+extra_cull_margin = 36.03
+mesh = ExtResource("2_247x2")
+skeleton = NodePath("../..")
+
+[node name="Outline" type="MeshInstance3D" parent="Piece"]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+visible = false
+cast_shadow = 0
+extra_cull_margin = 2.0
+mesh = ExtResource("2_247x2")
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+[connection signal="input_event" from="Piece" to="." method="_on_input_event"]
+[connection signal="mouse_entered" from="Piece" to="Piece" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Piece" to="Piece" method="_on_mouse_exited"]
+[connection signal="ready" from="Piece" to="Piece" method="_on_ready"]
